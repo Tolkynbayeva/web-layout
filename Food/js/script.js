@@ -188,35 +188,27 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  new MenuCard(
-    "img/tabs/vegy.jpg",
-    "vegy",
-    'Меню "Фитнес"',
-    'Меню "Фитнес" - это новый подход к приготовлению блюд: больше свежих овощей и фруктов. Продукт активных и здоровых людей. Это абсолютно новый продукт с оптимальной ценой и высоким качеством!',
-    6,
-    ".menu .container",
-    "menu__item",
-  ).render();
+  const getResource = async (url) => {
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(`Could not fetch ${url}, status ${res.status}`);
+    }
+    return await res.json();
+  };
 
-  new MenuCard(
-    "img/tabs/elite.jpg",
-    "elite",
-    "Меню “Премиум",
-    "В меню “Премиум” мы используем не только красивый дизайн упаковки, но и качественное исполнение блюд. Красная рыба, морепродукты, фрукты - ресторанное меню без похода в ресторан!",
-    13,
-    ".menu .container",
-    "menu__item",
-  ).render();
-
-  new MenuCard(
-    "img/tabs/post.jpg",
-    "post",
-    'Меню "Постное"',
-    "Меню “Постное” - это тщательный подбор ингредиентов: полное отсутствие продуктов животного происхождения, молоко из миндаля, овса, кокоса или гречки, правильное количество белков за счет тофу и импортных вегетарианских стейков.",
-    16,
-    ".menu .container",
-    "menu__item",
-  ).render();
+  getResource("http://localhost:3000/menu").then((data) => {
+    data.forEach(({img, altimg, title, descr, price}) => {
+      new MenuCard(
+        img,
+        altimg,
+        title,
+        descr,
+        price,
+        ".menu .container",
+        "menu__item",
+      ).render();
+    });
+  });
 
   // Forms
   const forms = document.querySelectorAll("form");
@@ -229,8 +221,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
   forms.forEach((form) => bindPostData(form));
 
-  const postData = (url, data) => {
-    const res = fetch(url, {
+  const postData = async (url, data) => {
+    const res = await fetch(url, {
       method: "POST",
       headers: {
         "Content-type": "application/json",
@@ -238,7 +230,7 @@ window.addEventListener("DOMContentLoaded", () => {
       body: data,
     });
 
-    return res.json();
+    return await res.json();
   };
 
   function bindPostData(form) {
@@ -254,19 +246,9 @@ window.addEventListener("DOMContentLoaded", () => {
       form.insertAdjacentElement("afterend", statusMessage);
 
       const formData = new FormData(form);
-      const obj = {};
-      formData.forEach((key, val) => {
-        obj[key] = val;
-      });
+      const json = JSON.stringify(Object.fromEntries(formData.entries()));
 
-      fetch("server.php", {
-        method: "POST",
-        headers: {
-          "Content-type": "application/json",
-        },
-        body: JSON.stringify(obj),
-      })
-        .then((data) => data.text())
+      postData("http://localhost:3000/requests", json)
         .then((data) => {
           console.log(data);
           showThanksModal(message.success);

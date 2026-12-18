@@ -1,7 +1,4 @@
-function timer() {
-  const deadline = new Date();
-  deadline.setDate(deadline.getDate() + 12);
-
+export default function timer(id, deadline) {
   const formattedDate = deadline.toLocaleString("ru-RU", {
     day: "numeric",
     month: "long",
@@ -67,7 +64,5 @@ function timer() {
     }
   }
 
-  setClock(".timer", deadline);
+  setClock(id, deadline);
 }
-
-module.exports = timer;

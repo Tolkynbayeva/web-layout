@@ -1,4 +1,4 @@
-function calc() {
+export default function calc() {
   const result = document.querySelector(".calculating__result span");
   let sex, height, weight, age, ratio;
 
@@ -113,5 +113,3 @@ function calc() {
   getDynamicInfo("#weight");
   getDynamicInfo("#age");
 }
-
-module.exports = calc;

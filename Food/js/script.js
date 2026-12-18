@@ -1,19 +1,39 @@
 "use strict";
+import calc from "./modules/calc.js";
+import cards from "./modules/cards.js";
+import forms from "./modules/forms.js";
+import modal, { openModal } from "./modules/modal.js";
+import slider from "./modules/slider.js";
+import tabs from "./modules/tabs.js";
+import timer from "./modules/timer.js";
 
 window.addEventListener("DOMContentLoaded", () => {
-  const calc = require("./modules/calc"),
-    cards = require("./modules/cards"),
-    forms = require("./modules/forms"),
-    modal = require("./modules/modal"),
-    slider = require("./modules/slider"),
-    tabs = require("./modules/tabs"),
-    timer = require("./modules/timer");
+  const modalTimerId = setTimeout(
+    () => openModal(".modal", modalTimerId),
+    50000,
+  );
+  const deadline = new Date();
+  deadline.setDate(deadline.getDate() + 12);
 
   calc();
   cards();
-  forms();
-  modal();
-  slider();
-  tabs();
-  timer();
+  forms("form", modalTimerId);
+  modal("[data-modal]", ".modal", modalTimerId);
+  slider({
+    container: ".offer__slider",
+    slide: ".offer__slide",
+    nextArrow: ".offer__slider-next",
+    prevArrow: ".offer__slider-prev",
+    totalCount: "#total",
+    currentCount: "#current",
+    wrapper: ".offer__slider-wrapper",
+    field: ".offer__slider-inner",
+  });
+  tabs(
+    ".tabheader__item",
+    ".tabcontent",
+    ".tabheader__items",
+    "tabheader__item_active",
+  );
+  timer(".timer", deadline);
 });

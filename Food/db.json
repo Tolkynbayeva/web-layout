@@ -23,26 +23,5 @@
     }
   ],
   "requests": [
-    {
-      "qwerty": "name",
-      "+77474325138": "phone",
-      "id": 1
-    },
-    [],
-    {
-      "name": "qwerty",
-      "phone": "+77474325138",
-      "id": 3
-    },
-    {
-      "name": "qwerty",
-      "phone": "+77474325138",
-      "id": 4
-    },
-    {
-      "name": "qwerty",
-      "phone": "+77474325138",
-      "id": 5
-    }
   ]
 }

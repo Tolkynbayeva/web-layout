@@ -13,7 +13,7 @@ window.addEventListener("DOMContentLoaded", () => {
     50000,
   );
   const deadline = new Date();
-  deadline.setDate(deadline.getDate() + 12);
+  deadline.setDate(deadline.getDate() + 2);
 
   calc();
   cards();

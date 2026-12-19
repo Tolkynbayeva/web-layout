@@ -7,10 +7,21 @@
   },
   "author": "",
   "license": "ISC",
+  "browserslist": [
+    "> 1%"
+  ],
   "description": "",
   "devDependencies": {
+    "@babel/cli": "^7.29.20",
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
+    "babel-loader": "^10.1.1",
+    "babel-plugin-polyfill-corejs3": "^1.0.0",
     "json-server": "^0.17.4",
     "webpack": "^5.114.0",
     "webpack-cli": "^7.3.3"
+  },
+  "dependencies": {
+    "core-js": "^3.52.0"
   }
 }
